@@ -43,6 +43,7 @@
 
 
 1.  **Высокоуровневая архитектура системы**
+
     ![](Высокоуровневая_архетиктура_системы.drawio.png)
     
     Высоуровневая архитектура показывает разделение системы на online и offline операции, а также выполнение запроса пользователя через ключевые сервисы.
@@ -58,6 +59,7 @@
     - **MLflow:** оффлайн-обучние моделей, регистрация артефактов с последующим деплоем через CI/CD
 
 2.  **Архитектура Data Pipeline**
+
     ![](АрхитектураDataPipeline.drawio.png)
     
     Data Pipeline описывает процесс подготовки данных для обучения моделей
@@ -70,6 +72,7 @@
     5. Export nightly jobs формируют Parquet датасеты (positive/negative pairs, candidate logs) для training pipeline.
 
 3.  **Архитектура Training Pipeline**
+
     ![](АрхитектураTrainingPipeline.drawio.png)
     
     Training Pipeline автоматизирует подготовку данных, обучение retrieval и reranker моделей, их валидацию, регистрацию и безопасный релиз в production.
@@ -79,9 +82,10 @@
     2. Экспорт данных из offline store, следовательно, подготовка train, val и test выборок.
     3. Обучение retrieval c последующим обновлением эмбеддингов и обучением reranker на top‑N кандидатов.
     4. Оценка с помощью quality gates и регистрация при прохождении в MLflow.
-    5. Построение Docker образа и canary‑deploy в k8s и мониторинг метрик на canary трафике.
+    5. Построение Docker образа.
 
 4.  **Архитектура Inference Pipeling (Serving)**
+
     ![](АрхитектураInferencePipeline(Serving).png)
     
     Inference Pipeline описывает online serving рекомендаций с акцентом на низкую задержку, отказоустойчивость и возможность масштабирования.
