@@ -48,14 +48,14 @@
     Высоуровневая архитектура показывает разделение системы на online и offline операции, а также выполнение запроса пользователя через ключевые сервисы.
 
     **Ключевые компоненты:** 
-    - **Client (mobile/web/SDK):** отправляет запросы рекомендаций и события взаимодействий (impressions, clicks, plays).
-    - **API Gateway / Edge:** точка входа - аутентификация, rate limiting и первичная маршутизация.
-    - **Edge Cashe / CDN и Recommendation Cashe (Redis):** мультиуровневое кэеширование, чтобы снизить задержку и нагрузку на бэкенд
-    - **Retrieval (ANN, Faiss):** быстрый отбор кандидатов по эмбеддингам и возвращение сотни candidate-items.
-    - **Reranker (neural / GBDT):** точный скоринг кандидатов с использованием cross-features и контекста сессии и формирование окончательного Top-K. 
+    - **Client:** отправляет запросы рекомендаций и события взаимодействий (impressions, clicks, plays).
+    - **API Gateway:** точка входа - аутентификация, rate limiting и первичная маршутизация.
+    - **CDN и Recommendation Cashe:** мультиуровневое кэеширование, чтобы снизить задержку и нагрузку на бэкенд
+    - **Retrieval:** быстрый отбор кандидатов по эмбеддингам и возвращение сотни candidate-items.
+    - **Reranker:** точный скоринг кандидатов с использованием cross-features и контекста сессии и формирование окончательного Top-K. 
     - **Response Assembler:** собирает метаданные эпизодов и формирует ответ для клиента.
-    - **Event Collector (Kafka) -> Stream Processing (Flink/Spark) -> Feature Store -> Offline Storage (S3/Parquet):** цикл сбора событий и генерации признаков для обучения.
-    - **Training Cluster / MLflow:** оффлайн-обучние моделей, регистрация артефактов с последующим деплоем через CI/CD
+    - **Event Collector -> Stream Processing -> Feature Store -> Offline Storage:** цикл сбора событий и генерации признаков для обучения.
+    - **MLflow:** оффлайн-обучние моделей, регистрация артефактов с последующим деплоем через CI/CD
 
 2.  **Архитектура Data Pipeline**
     ![](АрхитектураDataPipeline.drawio.png)
@@ -87,13 +87,13 @@
     Inference Pipeline описывает online serving рекомендаций с акцентом на низкую задержку, отказоустойчивость и возможность масштабирования.
 
     **Компоненты:** 
-    - **API Gateway / Load Balancer:** маршрутизация, auth, rate limiting.
-    - **Edge Cache / CDN:** ближний к пользователю кеш метаданных и статических ресурсов.
-    - **Recommendation Cache (Redis / Aerospike):** эш персонализированных ответов (TTL короткий).
+    - **API Gateway:** маршрутизация, auth, rate limiting.
+    - **CDN:** ближний к пользователю кеш метаданных и статических ресурсов.
+    - **Recommendation Cache:** кэш персонализированных ответов.
     - **Online Feature Store:** быстрый доступ к user/session features.
     - **User Embedding Service:** вычисление или чтение кэшированного user embedding.
-    - **ANN Search (Faiss shards):** быстрый retrieval кандидатов.
-    - **Reranker Pool (GPU/CPU):** точный скоринг кандидатов; батчинг для throughput.
+    - **ANN Search:** быстрый retrieval кандидатов.
+    - **Reranker Pool:** точный скоринг кандидатов; батчинг для throughput.
     - **Response Assembler:** финальное обогащение и возвращение ответа клиенту.
 
 ### Часть 3: Расчёты и нефункциональные требования

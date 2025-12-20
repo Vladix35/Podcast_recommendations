@@ -13,13 +13,13 @@
         <mxCell id="XOFXVd8DCZlghToMoU28-29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="XOFXVd8DCZlghToMoU28-26" target="XOFXVd8DCZlghToMoU28-28" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="XOFXVd8DCZlghToMoU28-26" value="API Gateway / Edge" style="whiteSpace=wrap;html=1;rounded=1;" parent="1" vertex="1">
+        <mxCell id="XOFXVd8DCZlghToMoU28-26" value="API Gateway" style="whiteSpace=wrap;html=1;rounded=1;" parent="1" vertex="1">
           <mxGeometry x="180" y="120" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="XOFXVd8DCZlghToMoU28-31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="XOFXVd8DCZlghToMoU28-28" target="XOFXVd8DCZlghToMoU28-30" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="XOFXVd8DCZlghToMoU28-28" value="Edge Cache / CDN" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+        <mxCell id="XOFXVd8DCZlghToMoU28-28" value="CDN" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
           <mxGeometry x="180" y="220" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="XOFXVd8DCZlghToMoU28-33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="XOFXVd8DCZlghToMoU28-30" target="XOFXVd8DCZlghToMoU28-32" edge="1">
@@ -31,7 +31,7 @@
         <mxCell id="XOFXVd8DCZlghToMoU28-35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="XOFXVd8DCZlghToMoU28-32" target="XOFXVd8DCZlghToMoU28-34" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="XOFXVd8DCZlghToMoU28-32" value="Retrieval&lt;div&gt;(ANN, Faiss)&lt;/div&gt;" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+        <mxCell id="XOFXVd8DCZlghToMoU28-32" value="Retrieval&lt;div&gt;(Faiss)&lt;/div&gt;" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
           <mxGeometry x="180" y="420" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="XOFXVd8DCZlghToMoU28-55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="XOFXVd8DCZlghToMoU28-34" target="XOFXVd8DCZlghToMoU28-36" edge="1">
@@ -75,7 +75,7 @@
         <mxCell id="XOFXVd8DCZlghToMoU28-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="XOFXVd8DCZlghToMoU28-45" target="XOFXVd8DCZlghToMoU28-32" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="XOFXVd8DCZlghToMoU28-45" value="Offline Storage&lt;div&gt;(S3 / Parquet)&lt;/div&gt;" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+        <mxCell id="XOFXVd8DCZlghToMoU28-45" value="Offline Storage&lt;div&gt;(S3)&lt;/div&gt;" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
           <mxGeometry x="360" y="320" width="120" height="60" as="geometry" />
         </mxCell>
         <mxCell id="XOFXVd8DCZlghToMoU28-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="XOFXVd8DCZlghToMoU28-49" target="XOFXVd8DCZlghToMoU28-36" edge="1">
@@ -83,7 +83,7 @@
             <mxPoint x="420" y="640.0000000000002" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="XOFXVd8DCZlghToMoU28-49" value="Training Cluster / MLflow" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+        <mxCell id="XOFXVd8DCZlghToMoU28-49" value="MLflow" style="whiteSpace=wrap;html=1;rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
           <mxGeometry x="360" y="420" width="120" height="60" as="geometry" />
         </mxCell>
       </root>
